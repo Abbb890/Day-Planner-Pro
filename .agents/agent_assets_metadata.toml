@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "0Sw6ZWUnZMZreZeJ-SnNE"
+uri = "file://artifacts/hind-portfolio/public/hero-bg.png"
+type = "image"
+title = "Digital marketing abstract hero image"

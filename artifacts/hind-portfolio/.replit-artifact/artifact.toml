@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ملف أعمال هند محمد"
+version = "1.0.0"
+id = "artifacts/hind-portfolio"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19753
+
+[services.development]
+run = "pnpm --filter @workspace/hind-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hind-portfolio", "run", "build" ]
+publicDir = "artifacts/hind-portfolio/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19753"
+BASE_PATH = "/"
