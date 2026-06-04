@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: plans
+    description: Day plan generation
 paths:
   /healthz:
     get:
@@ -24,6 +26,33 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /plans/generate:
+    post:
+      operationId: generatePlans
+      tags: [plans]
+      summary: Generate day plans
+      description: Generates 3 fun day plan options based on mood, weather, and budget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlanInput"
+      responses:
+        "200":
+          description: Generated plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DayPlan"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +62,55 @@ components:
           type: string
       required:
         - status
-
+    PlanInput:
+      type: object
+      required:
+        - mood
+        - weather
+        - budget
+      properties:
+        mood:
+          type: string
+          description: "User's current mood (e.g. adventurous, chill, social, creative, romantic)"
+        weather:
+          type: string
+          description: "Current weather (e.g. sunny, rainy, cloudy, snowy, windy)"
+        budget:
+          type: string
+          description: "Budget level: low, medium, high"
+    DayPlan:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - vibe
+        - activities
+        - estimatedCost
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          description: Short catchy plan title
+        description:
+          type: string
+          description: One or two sentences describing the overall vibe/theme
+        vibe:
+          type: string
+          description: "Single-word vibe label e.g. Adventure, Chill, Social"
+        activities:
+          type: array
+          items:
+            type: string
+          description: 3-5 specific activity suggestions
+        estimatedCost:
+          type: string
+          description: Estimated cost range (e.g. $0–$20)
+    ApiError:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
