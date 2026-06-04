@@ -4,7 +4,8 @@ import { DayPlanCard } from "../components/DayPlanCard";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
-import { Loader2, Sparkles, Sun, CloudRain, Cloud, Compass, Coffee, Moon, Users, Badge } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Loader2, Sparkles, Sun, CloudRain, Cloud, Compass, Coffee, Moon, Users, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MOODS = [
@@ -198,6 +199,21 @@ export default function Home() {
                   Dreaming up the perfect day...
                 </h3>
                 <p className="text-orange-900/60 font-medium">Mixing your mood with the weather</p>
+              </div>
+            )}
+
+            {generatePlans.isError && !generatePlans.isPending && (
+              <div className="h-full flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-red-200 rounded-3xl bg-red-50/50 animate-in fade-in duration-500">
+                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 text-red-400">
+                  <AlertTriangle className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-outfit font-bold text-red-800 mb-2">Something went wrong</h3>
+                <p className="text-red-700/70 font-medium max-w-sm mb-6">
+                  We couldn't generate your plans. Please check your connection and try again.
+                </p>
+                <Button variant="outline" onClick={handleGenerate} className="border-red-200 text-red-700 hover:bg-red-50">
+                  Try again
+                </Button>
               </div>
             )}
 
